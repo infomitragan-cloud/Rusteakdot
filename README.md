@@ -53,3 +53,15 @@ frame_000000.webp … frame_000039.webp
 ```
 
 If the frame count changes, update `FRAME_COUNT` in `src/lib/frames.ts`. A 16:9 source is assumed; the canvas uses `object-fit: contain`-style drawing so other ratios still letterbox cleanly.
+
+## Supabase product admin
+
+Product prices and images can be managed from the admin panel at `/admin`.
+
+1. Create a Supabase project.
+2. Copy `.env.local.example` to `.env.local` and fill `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. Run `supabase/schema.sql` in Supabase Dashboard → SQL Editor.
+4. Create an admin user in Supabase Dashboard → Authentication → Users.
+5. Restart the dev server, open `/admin`, sign in, and import the starter catalog if the table is empty.
+
+The public homepage, `/catalog`, `/catalog/home-furniture`, and `/catalog/office-furniture` read products from Supabase when configured, with the static catalog as a fallback.

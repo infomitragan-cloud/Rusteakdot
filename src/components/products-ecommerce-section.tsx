@@ -4,11 +4,11 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  luxuryProducts,
   homeSubcategories,
   officeSubcategories,
   type ProductItem,
 } from "@/lib/products-data";
+import { useProducts } from "@/lib/use-products";
 
 export function ProductsEcommerceSection({
   showExploreMore = true,
@@ -17,6 +17,7 @@ export function ProductsEcommerceSection({
   showExploreMore?: boolean;
   isStandalonePage?: boolean;
 }) {
+  const products = useProducts();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeSubcategory, setActiveSubcategory] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("featured");
@@ -46,7 +47,7 @@ export function ProductsEcommerceSection({
   };
 
   const filteredProducts = useMemo(() => {
-    let list = luxuryProducts;
+    let list = products;
 
     // Filter by main category
     if (activeCategory !== "all") {
@@ -64,13 +65,13 @@ export function ProductsEcommerceSection({
     if (sortBy === "price-high") return [...list].sort((a, b) => b.priceNum - a.priceNum);
     if (sortBy === "rating") return [...list].sort((a, b) => b.rating - a.rating);
     return list;
-  }, [activeCategory, activeSubcategory, sortBy]);
+  }, [activeCategory, activeSubcategory, sortBy, products]);
 
   const categories = [
-    { id: "all", label: "All Collections", count: luxuryProducts.length },
-    { id: "home", label: "Home Furniture", count: luxuryProducts.filter((p) => p.category === "home").length },
-    { id: "office", label: "Office Furniture", count: luxuryProducts.filter((p) => p.category === "office").length },
-    { id: "customized", label: "Customized Furniture", count: luxuryProducts.filter((p) => p.category === "customized").length },
+    { id: "all", label: "All Collections", count: products.length },
+    { id: "home", label: "Home Furniture", count: products.filter((p) => p.category === "home").length },
+    { id: "office", label: "Office Furniture", count: products.filter((p) => p.category === "office").length },
+    { id: "customized", label: "Customized Furniture", count: products.filter((p) => p.category === "customized").length },
   ];
 
   return (

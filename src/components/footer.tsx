@@ -73,6 +73,9 @@ export function Footer() {
               <Link href="/workflow" className="hover:text-gold transition-colors">
                 How We Work
               </Link>
+              <Link href="/admin" className="hover:text-gold transition-colors">
+                Admin Login
+              </Link>
             </nav>
           </div>
 

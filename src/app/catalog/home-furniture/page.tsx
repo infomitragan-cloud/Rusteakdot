@@ -4,12 +4,13 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  homeFurnitureProducts,
   homeSubcategories,
   type ProductItem,
 } from "@/lib/products-data";
+import { useProducts } from "@/lib/use-products";
 
 export default function HomeFurnitureCatalogPage() {
+  const products = useProducts();
   const [activeSubcategory, setActiveSubcategory] = useState("all-home");
   const [sortBy, setSortBy] = useState("featured");
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
@@ -27,7 +28,7 @@ export default function HomeFurnitureCatalogPage() {
   };
 
   const filteredProducts = useMemo(() => {
-    let list = homeFurnitureProducts;
+    let list = products.filter((p) => p.category === "home");
     if (activeSubcategory !== "all-home") {
       list = list.filter((p) => p.subcategory === activeSubcategory);
     }
@@ -35,7 +36,7 @@ export default function HomeFurnitureCatalogPage() {
     if (sortBy === "price-high") return [...list].sort((a, b) => b.priceNum - a.priceNum);
     if (sortBy === "rating") return [...list].sort((a, b) => b.rating - a.rating);
     return list;
-  }, [activeSubcategory, sortBy]);
+  }, [activeSubcategory, products, sortBy]);
 
   const activeSub = homeSubcategories.find((s) => s.id === activeSubcategory);
 
