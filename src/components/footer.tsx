@@ -138,6 +138,10 @@ export function Footer() {
             </span>
           </div>
         </div>
+
+        <p className="mt-5 text-center text-[10px] uppercase tracking-[0.3em] text-[#736e65]">
+          Made with <span className="text-gold font-semibold">MITRAGAN</span>
+        </p>
       </div>
     </footer>
   );
