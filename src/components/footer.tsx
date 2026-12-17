@@ -58,6 +58,9 @@ export function Footer() {
               <Link href="/about" className="hover:text-gold transition-colors">
                 About Us
               </Link>
+              <Link href="/founder" className="hover:text-gold transition-colors">
+                Meet the Founder
+              </Link>
               <Link href="/vision" className="hover:text-gold transition-colors">
                 Vision
               </Link>

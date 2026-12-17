@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Services", href: "/services" },
   { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
+  { label: "Founder", href: "/founder" },
   { label: "Clients & Enquiries", href: "/clients" },
 ];
 
@@ -18,6 +19,7 @@ const mobileNavLinks = [
   { label: "Blog", href: "/blog" },
   { label: "Before & After", href: "/before-after" },
   { label: "About Us", href: "/about" },
+  { label: "Founder", href: "/founder" },
   { label: "Vision", href: "/vision" },
   { label: "Clients & Enquiries", href: "/clients" },
 ];
@@ -100,8 +102,16 @@ export function SiteHeader() {
             )}
           </nav>
 
-          {/* Right Action: Clean WhatsApp & Enquire */}
+          {/* Right Action: Clean Founder, WhatsApp & Enquire */}
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Always-visible Founder link */}
+            <Link
+              href="/founder"
+              className="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-full border border-gold/45 bg-gold/10 hover:bg-gold-dark hover:text-white text-gold-dark text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider transition-all duration-300 shrink-0"
+            >
+              Founder
+            </Link>
+
             {/* Direct WhatsApp Redirect Button - Slim & Clean */}
             <a
               href="https://wa.me/919530182514?text=Hello%20RUSTEAK%20DOT%20Studio,%20I%20would%20like%20to%20enquire%20about%20bespoke%20furniture."

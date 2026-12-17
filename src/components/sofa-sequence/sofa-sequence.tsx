@@ -14,6 +14,8 @@ interface Chapter {
   description: string;
   buttonText?: string;
   buttonHref?: string;
+  secondaryButtonText?: string;
+  secondaryButtonHref?: string;
   tag?: string;
 }
 
@@ -26,6 +28,8 @@ const chapters: Chapter[] = [
       "Transform your space with timeless designs and premium craftsmanship.",
     buttonText: "Explore Collection",
     buttonHref: "#products",
+    secondaryButtonText: "Meet the Founder",
+    secondaryButtonHref: "/founder",
     tag: "Flagship 4-Seater",
   },
   {
@@ -266,15 +270,26 @@ export function MainHomeScrollingExperience() {
                     )}
 
                     {/* Button CTA (Caramel-Gold Pill from Image) */}
-                    {chapter.buttonText && (
-                      <div className="mt-5 sm:mt-7 flex items-center gap-4">
-                        <Link
-                          href={chapter.buttonHref || "#products"}
-                          className="btn-explore !py-2.5 !px-5 text-xs"
-                        >
-                          <span>{chapter.buttonText}</span>
-                          <span className="text-base">→</span>
-                        </Link>
+                    {(chapter.buttonText || chapter.secondaryButtonText) && (
+                      <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
+                        {chapter.buttonText && (
+                          <Link
+                            href={chapter.buttonHref || "#products"}
+                            className="btn-explore !py-2.5 !px-5 text-xs"
+                          >
+                            <span>{chapter.buttonText}</span>
+                            <span className="text-base">→</span>
+                          </Link>
+                        )}
+                        {chapter.secondaryButtonText && (
+                          <Link
+                            href={chapter.secondaryButtonHref || "/founder"}
+                            className="!py-2.5 !px-5 rounded-full border border-gold-dark/50 bg-white/70 hover:bg-gold-dark hover:text-white text-gold-dark text-xs uppercase tracking-wider font-semibold transition-all inline-flex items-center gap-2"
+                          >
+                            <span>{chapter.secondaryButtonText}</span>
+                            <span className="text-base">→</span>
+                          </Link>
+                        )}
                       </div>
                     )}
                   </div>

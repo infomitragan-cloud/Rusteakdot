@@ -65,17 +65,25 @@ export function AboutSection() {
             </div>
 
             {/* Founder Note Badge */}
-            <div className="mt-6 pt-5 border-t border-hairline flex items-center gap-3.5 bg-[#faf8f5] p-3.5 rounded-xs">
+            <Link
+              href="/founder"
+              className="mt-6 pt-5 border-t border-hairline flex items-center gap-3.5 bg-[#faf8f5] p-3.5 rounded-xs hover:border-gold-dark/50 transition-colors group"
+            >
               <div className="w-10 h-10 rounded-full bg-gold-dark/15 text-gold-dark flex items-center justify-center font-heading font-bold text-base shrink-0">
                 RC
               </div>
-              <div>
-                <p className="text-xs font-bold text-ink">Rohan Choudhary</p>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-ink group-hover:text-gold-dark transition-colors">
+                  Rohan Choudhary
+                </p>
                 <p className="text-[10px] text-ink-muted uppercase tracking-wider">
                   Founder &bull; The Rohan Interiors &amp; RUSTEAK DOT
                 </p>
               </div>
-            </div>
+              <span className="ml-auto text-gold-dark text-sm group-hover:translate-x-0.5 transition-transform">
+                →
+              </span>
+            </Link>
           </div>
 
           {/* Column 2: The RUSTEAK DOT Solution & Craftsmanship */}

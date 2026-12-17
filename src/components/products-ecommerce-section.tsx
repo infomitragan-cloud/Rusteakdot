@@ -412,50 +412,6 @@ export function ProductsEcommerceSection({
           </div>
         )}
 
-        {/* ── 4 E-Commerce Guarantee Trust Pillars (home page only) ── */}
-        {!isStandalonePage && (
-          <div className="mt-20 pt-14 border-t border-hairline grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="bg-white p-6 border border-hairline rounded-sm">
-              <span className="text-2xl">🪵</span>
-              <h4 className="font-heading text-base font-semibold text-ink mt-3">
-                100% Seasoned Hardwood
-              </h4>
-              <p className="text-xs text-ink-muted leading-relaxed mt-1">
-                Kiln-stabilized teak, sheesham, and walnut seasoned to 8% moisture equilibrium with a 10-year timber warranty.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 border border-hairline rounded-sm">
-              <span className="text-2xl">🚛</span>
-              <h4 className="font-heading text-base font-semibold text-ink mt-3">
-                White-Glove Pan-India Delivery
-              </h4>
-              <p className="text-xs text-ink-muted leading-relaxed mt-1">
-                Dedicated padded transport, unpackaging, in-room placement, and professional setup across all major Indian cities.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 border border-hairline rounded-sm">
-              <span className="text-2xl">🎨</span>
-              <h4 className="font-heading text-base font-semibold text-ink mt-3">
-                Material Sample Box
-              </h4>
-              <p className="text-xs text-ink-muted leading-relaxed mt-1">
-                Curated timber blocks, solid brass castings, and Italian velvet swatches shipped to your doorstep before committing.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 border border-hairline rounded-sm">
-              <span className="text-2xl">🏛️</span>
-              <h4 className="font-heading text-base font-semibold text-ink mt-3">
-                Gang Tower Office
-              </h4>
-              <p className="text-xs text-ink-muted leading-relaxed mt-1">
-                Visit our live atelier in Jodhpur opposite Arora Honda, near Bombay Motors Circle, for a private design consultation.
-              </p>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* ── Quick View / Bespoke Commission Modal ── */}
